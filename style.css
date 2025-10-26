@@ -1,0 +1,922 @@
+/* General Body & VS Code Themes */
+:root {
+    --font-color-dark: #d4d4d4;
+    --bg-color-dark: #1e1e1e;
+    --primary-color-dark: #569cd6;
+    --secondary-color-dark: #4ec9b0;
+    --string-color-dark: #ce9178;
+    --comment-color-dark: #6a9955;
+
+    --font-color-light: #333333;
+    --bg-color-light: #ffffff;
+    --primary-color-light: #0000ff;
+    --secondary-color-light: #267f99;
+    --string-color-light: #a31515;
+    --comment-color-light: #008000;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Hide horizontal scrollbar */
+    transition: background-color 0.3s, color 0.3s;
+
+    /* Dark mode by default */
+    background-color: var(--bg-color-dark);
+    color: var(--font-color-dark);
+}
+
+body.light-mode {
+    background-color: var(--bg-color-light);
+    color: var(--font-color-light);
+}
+
+/* On homepage, we hide the vertical scrollbar */
+body:not(.introduction-page):not(.course-page):not(.applets-page):not(.bpc-page):not(.data-conversion-page):not(.delegation-event-model-page):not(.exception-handling-page):not(.functions-page):not(.gui-awt-page):not(.gui-swing-page):not(.inheritance-page):not(.input-output-page):not(.interfaces-page):not(.jdbc-page):not(.multi-dimension-arrays-page):not(.multithreading-page):not(.object-oriented-programming-page):not(.packages-page):not(.single-dimension-arrays-page):not(.strings-page) {
+    overflow-y: hidden;
+}
+
+/* Animated Code Background */
+.code-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40%; /* Adjust as needed */
+    height: 200%; /* Taller than viewport to allow scrolling */
+    font-family: "Fira Code", "Courier New", monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre;
+    color: var(--font-color-dark);
+    z-index: -1;
+    padding: 20px;
+    animation: scroll-code 80s linear infinite;
+}
+
+body.light-mode .code-background {
+    color: var(--font-color-light);
+}
+
+@keyframes scroll-code {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(-50%);
+    }
+}
+
+/* Syntax Highlighting Styles */
+.code-background .keyword { color: var(--primary-color-dark); }
+.code-background .type { color: var(--secondary-color-dark); }
+.code-background .string { color: var(--string-color-dark); }
+.code-background .comment { color: var(--comment-color-dark); }
+
+body.light-mode .code-background .keyword { color: var(--primary-color-light); }
+body.light-mode .code-background .type { color: var(--secondary-color-light); }
+body.light-mode .code-background .string { color: var(--string-color-light); }
+body.light-mode .code-background .comment { color: var(--comment-color-light); }
+
+/* --- Gradient Text --- */
+.logo, .content h1, .back-to-course-text {
+    background: linear-gradient(90deg, #ff00c1, #9a00ff, #00b8ff, #00ff9a, #ffdd00, #ff00c1);
+    background-size: 400% 100%;
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-flow 10s linear infinite;
+}
+
+/* Class to apply the same gradient to background letters */
+.gradient-text {
+    background: linear-gradient(90deg, #ff00c1, #9a00ff, #00b8ff, #00ff9a, #ffdd00, #ff00c1);
+    background-size: 400% 100%;
+    -webkit-background-clip: text;
+    -moz-background-clip: text;
+    background-clip: text;
+    color: transparent !important; /* Use important to override other color styles */
+    animation: gradient-flow 10s linear infinite;
+}
+
+@keyframes gradient-flow {
+    from {
+        background-position: 0% 50%;
+    }
+    to {
+        background-position: 100% 50%;
+    }
+}
+
+
+/* Header and Theme Toggle */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 50;
+    box-sizing: border-box;
+    background-color: transparent; /* Fully transparent header */
+    transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+body.light-mode header {
+    /* Still transparent by default in light mode */
+    background-color: transparent;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.logo-link {
+    text-decoration: none;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+nav .nav-button {
+    text-decoration: none;
+    color: var(--font-color-dark);
+    font-size: 1rem;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+body.light-mode nav .nav-button {
+    color: var(--font-color-light);
+}
+
+nav .nav-button:hover, nav .nav-button.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff; /* Brighter color on hover/active */
+}
+
+body.light-mode nav .nav-button:hover, body.light-mode nav .nav-button.active {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: #000;
+}
+
+/* --- Theme Switch Slider --- */
+.theme-switch-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #3a3a3a;
+    transition: .4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "🌙";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: #1e1e1e;
+    transition: .4s;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+input:checked + .slider {
+    background-color: var(--primary-color-light);
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+    content: "☀️";
+    background-color: #fff;
+}
+
+/* --- CTA Button --- */
+.cta-button {
+    position: relative; /* Required for the shine pseudo-element */
+    border: none;
+    margin-top: 30px;
+    padding: 15px 30px;
+    background: linear-gradient(90deg, var(--primary-color-dark), var(--secondary-color-dark));
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    border-radius: 50px; /* Pill shape */
+    cursor: pointer;
+    overflow: hidden; /* Hides the pseudo-element when it's outside the button */
+    transition: transform 0.2s ease-out, box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Shine effect on hover */
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.7s ease-in-out;
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+/* Click effect */
+.cta-button:active {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+body.light-mode .cta-button {
+    background: linear-gradient(90deg, var(--primary-color-light), #6495ED); /* CornflowerBlue for a nice combo */
+}
+
+/* Secondary button style for "Download" */
+.cta-button.secondary {
+    background: transparent;
+    border: 2px solid var(--secondary-color-dark);
+    color: var(--secondary-color-dark);
+}
+
+body.light-mode .cta-button.secondary {
+    border-color: var(--secondary-color-light);
+    color: var(--secondary-color-light);
+}
+
+.cta-button.secondary:hover {
+    background: var(--secondary-color-dark);
+    color: #fff;
+}
+
+body.light-mode .cta-button.secondary:hover {
+    background: var(--secondary-color-light);
+}
+
+.back-to-course-container {
+    margin-top: 40px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.back-to-course-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    opacity: 0.8;
+    margin: 0;
+}
+
+.cta-button .arrow {
+    margin-right: 8px;
+    transition: transform 0.3s ease;
+}
+
+.cta-button:hover .arrow {
+    transform: translateX(-5px);
+}
+
+/* Main Content */
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 120px; /* Push content down from under the fixed header */
+    text-align: center;
+    padding-left: 20px;
+    padding-right: 20px;
+    box-sizing: border-box;
+    margin-left: 35%; /* Push content to the right of the code */
+}
+
+/* --- Introduction Page Specific Styles --- */
+.introduction-page .content {
+    margin-left: auto; /* Override homepage margin */
+    margin-right: auto;
+    max-width: 900px;
+    justify-content: flex-start;
+    padding-bottom: 120px;
+}
+
+.intro-section, .features-section {
+    margin-bottom: 60px;
+    width: 100%;
+}
+
+/* --- New Features Section --- */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+    text-align: left;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.feature-card h3 {
+    margin-top: 0;
+    color: var(--secondary-color-dark);
+}
+
+body.light-mode .feature-card {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .feature-card h3 {
+    color: var(--secondary-color-light);
+}
+
+/* --- Applets Page Specific Styles --- */
+#matrix-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.applets-page .content {
+    max-width: 90%;
+    margin: 0 auto;
+    padding-bottom: 100px; /* Add space at the bottom of the page */
+    align-items: center; /* Center the main heading */
+    text-align: center;
+}
+
+.applets-page .page-intro {
+    text-align: center;
+}
+
+.split-layout {
+    display: flex;
+    width: 100%;
+    gap: 25px;
+    margin-top: 40px;
+    text-align: left;
+}
+
+.left-panel { width: 40%; }
+.right-panel { width: 60%; }
+
+.left-panel, .right-panel {
+    background: #252526; /* Opaque VS Code panel color */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+body.light-mode .left-panel, body.light-mode .right-panel {
+    background: var(--bg-color-light); /* Opaque white background */
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+.bpc-page #question-list,
+.data-conversion-page #question-list,
+.delegation-event-model-page #question-list,
+.exception-handling-page #question-list,
+.functions-page #question-list,
+.object-oriented-programming-page #question-list,
+.gui-awt-page #question-list,
+.gui-swing-page #question-list,
+.inheritance-page #question-list,
+.input-output-page #question-list,
+.interfaces-page #question-list, 
+.strings-page #question-list,
+.jdbc-page #question-list,
+.multi-dimension-arrays-page #question-list,
+.multithreading-page #question-list {
+    max-height: 480px; /* Adjusted to show ~10 items before scrolling */
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Specific override for single-dimension-arrays to make the list shorter */
+.single-dimension-arrays-page #question-list {
+    overflow-y: auto; /* Ensure scrollbar appears when needed */
+    max-height: 500px; /* Show ~7 items before scrolling */
+}
+
+.question-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 20px;
+}
+
+.question-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border: 1px solid transparent;
+}
+
+.question-number {
+    font-weight: bold;
+    color: var(--secondary-color-dark);
+    flex-shrink: 0;
+}
+
+body.light-mode .question-number {
+    color: var(--secondary-color-light);
+}
+.question-text {
+    flex-grow: 1;
+}
+
+.question-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.question-item.active {
+    background-color: var(--primary-color-dark);
+    color: #fff;
+    font-weight: bold;
+    border-color: var(--primary-color-dark);
+}
+
+body.light-mode .question-item:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .question-item.active {
+    background-color: var(--primary-color-light);
+}
+
+.placeholder-text {
+    color: rgba(212, 212, 212, 0.5);
+}
+
+body.light-mode .placeholder-text {
+    color: rgba(51, 51, 51, 0.5);
+}
+.panel-header {
+    display: flex;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin: -25px -25px 25px -25px; /* Extend to panel edges */
+    padding: 0 25px;
+}
+
+body.light-mode .panel-header {
+    display: flex;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin: -25px -25px 25px -25px; /* Extend to panel edges */
+    padding: 0 25px;
+}
+
+body.light-mode .panel-header {
+    border-bottom-color: rgba(0, 0, 0, 0.1);
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    color: var(--font-color-dark);
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    border-bottom: 3px solid transparent;
+    opacity: 0.6;
+    transition: opacity 0.3s, border-color 0.3s;
+}
+
+body.light-mode .toggle-btn {
+    color: var(--font-color-light);
+}
+
+.toggle-btn.active {
+    opacity: 1;
+    border-bottom-color: var(--secondary-color-dark);
+}
+
+body.light-mode .toggle-btn.active {
+    border-bottom-color: var(--secondary-color-light);
+}
+
+.toggle-btn:hover {
+    opacity: 1;
+}
+
+.panel-content {
+    position: relative;
+}
+
+.content-pane {
+    display: none;
+}
+
+.content-pane.active {
+    display: block;
+}
+
+.code-display {
+    background-color: #1e1e1e;
+    border-radius: 5px;
+    padding: 15px;
+    font-family: "Fira Code", "Courier New", monospace;
+    white-space: pre-wrap;
+    font-size: 0.9rem;
+}
+
+body.light-mode .code-display {
+    background-color: #f3f3f3;
+}
+
+.output-display {
+    font-size: 1.1rem;
+}
+/* --- Course Page Specific Styles --- */
+.bpc-page .content,
+.delegation-event-model-page .content,
+.multithreading-page .content,
+.multi-dimension-arrays-page .content,
+.jdbc-page .content,
+.object-oriented-programming-page .content,
+.interfaces-page .content,
+.packages-page .content,
+.strings-page .content,
+.single-dimension-arrays-page .content,
+.input-output-page .content,
+.inheritance-page .content,
+.gui-swing-page .content,
+.gui-awt-page .content,
+.functions-page .content,
+.exception-handling-page .content,
+.data-conversion-page .content,
+.applets-page .content {
+    max-width: 90%;
+    margin: 0 auto;
+    align-items: center; /* Center the main heading */
+}
+.course-page .content {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1200px;
+    justify-content: flex-start;
+    padding-bottom: 120px;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 40px;
+}
+
+.course-tile {
+    color: var(--font-color-dark);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 80px;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-tile:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    color: var(--secondary-color-dark);
+}
+
+/* --- Action Box Section --- */
+.action-box-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-top: 60px;
+}
+
+.action-box {
+    flex-basis: 320px;
+    min-width: 280px;
+    padding: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.action-box p {
+    flex-grow: 1;
+}
+
+/* --- New, Professional Timeline --- */
+.history-section {
+    width: 100%;
+}
+
+.timeline {
+    position: relative;
+    margin-top: 40px;
+    padding: 0 10px;
+}
+
+/* The central vertical line */
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 100%;
+    background-color: rgba(212, 212, 212, 0.1);
+}
+
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding-bottom: 50px;
+    opacity: 0; /* Hidden by default for animation */
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* The dot on the timeline */
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 15px;
+    height: 15px;
+    background-color: var(--secondary-color-dark);
+    border-radius: 50%;
+    border: 3px solid var(--bg-color-dark);
+    z-index: 1;
+}
+
+/* Odd items on the left */
+.timeline-item:nth-child(odd) {
+    left: -30px;
+    padding-left: 0;
+    padding-right: 30px;
+    text-align: right;
+}
+.timeline-item:nth-child(odd)::after {
+    right: -8px; /* Position dot on the line */
+}
+
+/* Even items on the right */
+.timeline-item:nth-child(even) {
+    left: 50%;
+    padding-right: 0;
+    padding-left: 30px;
+}
+.timeline-item:nth-child(even)::after {
+    left: -7px; /* Position dot on the line */
+}
+
+.timeline-content {
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px;
+}
+
+/* --- Alphabet Background --- */
+.alphabet-background {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+/* --- Tiled Text Background for Course Page --- */
+.tiled-text-background {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    line-height: 1.2; /* Make lines tighter for a denser look */
+    text-transform: uppercase;
+    font-family: "Fira Code", "Courier New", monospace;
+    font-weight: 600;
+    font-size: 1.5rem;
+    color: rgba(212, 212, 212, 0.04);
+    transition: color 0.3s ease;
+    --hover-color: rgba(212, 212, 212, 0.04); /* Default hover color */
+}
+
+.tiled-text-background .text-row {
+    white-space: nowrap;
+    width: 200%;
+    color: var(--hover-color);
+}
+
+.tiled-text-background .scroll-left {
+    animation: tiled-scroll 180s linear infinite;
+}
+
+.tiled-text-background .scroll-right {
+    animation: tiled-scroll-reverse 180s linear infinite;
+}
+
+
+.tiled-text-background span {
+    padding: 0 1em;
+}
+
+body.light-mode .tiled-text-background {
+    color: rgba(51, 51, 51, 0.05);
+}
+
+.tiled-text-background.hover-active {
+    /* The color is now handled by the --hover-color variable on the rows */
+}
+
+@keyframes tiled-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+@keyframes tiled-scroll-reverse {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+}
+
+.content h1 {
+    font-size: 3.5rem;
+    /* color property is now transparent due to gradient */
+}
+
+body.light-mode .content h1 {
+    color: var(--primary-color-light);
+}
+
+.content p {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    max-width: 750px;
+    margin: 0 auto; /* Center paragraph text within its container */
+}
+
+.alphabet-background span {
+    position: absolute;
+    bottom: -50px;
+    font-size: 3rem;
+    font-weight: bold;
+    color: rgba(248, 152, 32, 0.1); /* Java Orange */
+    animation: uprise 20s linear infinite;
+}
+
+body.light-mode .alphabet-background span {
+    color: rgba(248, 152, 32, 0.3); /* More visible orange for light mode */
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.1); /* Add a subtle shadow to pop from the background */
+}
+
+@keyframes uprise {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* --- Contact Page Specific Styles --- */
+.contact-page {
+    overflow: hidden; /* Prevent scrolling */
+    font-family: 'Inter', sans-serif;
+    background-color: #030419; /* Very dark blue for deep space */
+    user-select: none;
+    color: white;
+}
+
+/* Full-screen canvas remains fixed in the background */
+.contact-page #interactiveCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -100; /* Behind content, but above stars */
+}
+
+/* --- Starfield Effect CSS --- */
+.contact-page .stars-container {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -2;
+}
+.contact-page .stars-1, .contact-page .stars-2, .contact-page .stars-3 {
+    position: absolute;
+    border-radius: 50%;
+}
+.contact-page .stars-1 {
+    background: transparent; width: 1px; height: 1px;
+    box-shadow: 100vw 100vh 0 #fff, 50vw 20vh 0 #fff, 10vw 80vh 0 #fff, 90vw 5vh 0 #fff, 30vw 90vh 0 #fff, 80vw 40vh 0 #fff, 20vw 60vh 0 #fff, 70vw 10vh 0 #fff;
+    animation: animateStars 150s linear infinite;
+}
+.contact-page .stars-2 {
+    background: transparent; width: 2px; height: 2px;
+    box-shadow: 40vw 30vh 0 #eee, 60vw 70vh 0 #eee, 15vw 15vh 0 #eee, 85vw 85vh 0 #eee, 5vw 45vh 0 #eee, 75vw 25vh 0 #eee, 25vw 75vh 0 #eee, 95vw 55vh 0 #eee;
+    animation: animateStars 100s linear infinite;
+}
+.contact-page .stars-3 {
+    background: transparent; width: 1px; height: 1px;
+    box-shadow: 20vw 10vh 0 #ddd, 70vw 90vh 0 #ddd, 30vw 50vh 0 #ddd, 80vw 20vh 0 #ddd, 50vw 80vh 0 #ddd, 10vw 40vh 0 #ddd, 60vw 60vh 0 #ddd, 90vw 30vh 0 #ddd;
+    animation: animateStars 50s linear infinite;
+}
+
+@keyframes animateStars {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-200px, -200px); }
+}
+
+/* Scroll down arrow animation */
+.contact-page .scroll-down-arrow {
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-15px); }
+    60% { transform: translateY(-5px); }
+}

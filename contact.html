@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect With Us</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="contact-page">
+
+    <!-- 1. Static Star Background Layers -->
+    <div class="stars-container">
+        <div class="stars-1"></div>
+        <div class="stars-2"></div>
+        <div class="stars-3"></div>
+    </div>
+
+    <!-- 2. Interactive Canvas for Heart Symbol -->
+    <canvas id="interactiveCanvas"></canvas>
+
+    <!-- Standard Header -->
+    <header>
+        <a href="index.html" class="logo-link"><div class="logo">JAVAJOY</div></a>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="nav-button">Home</a></li>
+                <li><a href="introduction.html" class="nav-button">Introduction</a></li>
+                <li><a href="course.html" class="nav-button">Course</a></li>
+                <li><a href="contact.html" class="nav-button active">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="theme-checkbox">
+                <input type="checkbox" id="theme-checkbox" />
+                <div class="slider round"></div>
+            </label>
+        </div>
+    </header>
+
+    <!-- 3. HERO SECTION (Only Title Visible) -->
+    <main id="hero-section" class="min-h-screen flex flex-col items-center justify-center relative z-20">
+        <div class="text-center p-4">
+            <h1 class="text-6xl sm:text-7xl md:text-8xl font-extrabold text-white mb-6 tracking-tight drop-shadow-lg [text-shadow:0_0_15px_rgba(255,255,255,0.4)]">
+                Connect With Us
+            </h1>
+        </div>
+
+        <!-- Scroll Down Button -->
+        <button onclick="showForm()" class="absolute bottom-10 z-30 text-white hover:text-pink-400 transition-colors duration-300">
+            <div class="flex flex-col items-center scroll-down-arrow">
+                <span class="text-sm tracking-widest">CLICK HERE</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+            </div>
+        </button>
+    </main>
+
+    <!-- 4. FORM SECTION (Hidden by default) -->
+    <section id="form-section" class="min-h-screen flex items-center justify-center py-20 relative z-20 hidden">
+        <!-- Go Back Button -->
+        <button onclick="hideForm()" class="absolute top-10 z-30 text-white hover:text-pink-400 transition-colors duration-300">
+            <div class="flex flex-col items-center scroll-down-arrow">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7" />
+                </svg>
+                <span class="text-sm tracking-widest">GO BACK</span>
+            </div>
+        </button>
+
+        <!-- Blurred Container for Form -->
+        <div class="max-w-lg w-full p-8 mx-4 md:p-10 bg-white/5 backdrop-blur-lg rounded-xl shadow-2xl border border-pink-500/30 text-center">
+            <h2 class="text-4xl font-bold text-pink-400 mb-2">Send a Message</h2>
+            <p class="text-lg text-gray-300 mb-8 italic">
+                Whether you have a question or want to collaborate, we're ready for liftoff.
+            </p>
+
+            <input type="text" id="nameInput" placeholder="Your Name" class="w-full p-3 mb-4 bg-white/10 border border-pink-500/30 text-white rounded-lg focus:ring-pink-500 focus:border-pink-500 placeholder:text-gray-400">
+            <input type="email" id="emailInput" placeholder="Your Email" class="w-full p-3 mb-4 bg-white/10 border border-pink-500/30 text-white rounded-lg focus:ring-pink-500 focus:border-pink-500 placeholder:text-gray-400">
+            <textarea id="messageTextarea" placeholder="Your Message" rows="4" class="w-full p-3 mb-6 bg-white/10 border border-pink-500/30 text-white rounded-lg focus:ring-pink-500 focus:border-pink-500 placeholder:text-gray-400"></textarea>
+            <button onclick="sendMessage()" class="w-full py-3 rounded-lg font-bold text-white bg-pink-600 hover:bg-pink-700 transition duration-200 shadow-xl">
+                Send Message
+            </button>
+        </div>
+    </section>
+
+    <!-- Message Modal/Box (Replacement for alert()) -->
+    <div id="message-box" class="fixed inset-0 z-[100] bg-black/50 backdrop-blur-sm flex items-center justify-center hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-[#0e0f2b] p-6 rounded-xl shadow-2xl border border-pink-400/50 max-w-sm w-full text-center transform scale-100 transition-transform duration-300">
+            <p id="message-text" class="text-white text-lg font-semibold mb-4"></p>
+            <button onclick="hideMessageBox()" class="px-6 py-2 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-lg transition">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript for Interactive Canvas and Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, setLogLevel, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const canvas = document.getElementById('interactiveCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // --- Animation State ---
+        let particles = [];
+        let mouse = { x: 0, y: 0, radius: 100 }; // Interaction radius
+        let currentShape = 'infinity';
+        let rotationAngle = 0;
+        let infinityPoints = [];
+        let tyPoints = [];
+
+        // --- Firebase Globals ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+        let db = null;
+        let auth = null;
+        let userId = 'anon';
+
+        // --- Message Box Functions (Replacing alert()) ---
+        window.showMessageBox = function(message) {
+            const box = document.getElementById('message-box');
+            const text = document.getElementById('message-text');
+            text.textContent = message;
+            box.classList.remove('hidden');
+            setTimeout(() => {
+                box.classList.add('opacity-100');
+            }, 10);
+        };
+
+        window.hideMessageBox = function() {
+            const box = document.getElementById('message-box');
+            box.classList.remove('opacity-100');
+            setTimeout(() => {
+                box.classList.add('hidden');
+            }, 300); // Wait for transition
+        };
+
+        // --- Particle Class ---
+        class HeartParticle {
+            constructor(targetX, targetY) {
+                this.x = Math.random() * canvas.width; 
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 2;
+                this.vy = (Math.random() - 0.5) * 2;
+                this.targetX = targetX;
+                this.targetY = targetY;
+                this.radius = Math.random() * 1.5 + 1; 
+                this.color = `hsl(${Math.random() * 60 + 330}, 100%, 70%)`;
+            }
+
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            update() {
+                const attractionForce = 0.005; // Balanced force for smooth but clear shapes
+                this.vx += (this.targetX - this.x) * attractionForce;
+                this.vy += (this.targetY - this.y) * attractionForce;
+
+                let mouseDx = this.x - mouse.x;
+                let mouseDy = this.y - mouse.y;
+                let mouseDistance = Math.sqrt(mouseDx * mouseDx + mouseDy * mouseDy);
+
+                if (mouseDistance < mouse.radius) {
+                    const repulsionForce = 3;
+                    let force = (mouse.radius - mouseDistance) / mouse.radius * repulsionForce;
+                    this.vx += (mouseDx / mouseDistance) * force;
+                    this.vy += (mouseDy / mouseDistance) * force;
+                }
+
+                const friction = 0.94; // Increased damping to help particles settle
+                this.vx *= friction;
+                this.vy *= friction;
+
+                this.x += this.vx;
+                this.y += this.vy;
+
+                this.draw();
+            }
+        }
+
+        // --- Shape Point Generation ---
+        function getInfinityPoints(count) {
+            const points = [];
+            const scale = Math.min(canvas.width, canvas.height) * 0.35;
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            for (let i = 0; i < count; i++) {
+                const t = (i / count) * (Math.PI * 2);
+                const x = centerX + scale * Math.cos(t) / (1 + Math.pow(Math.sin(t), 2));
+                const y = centerY + scale * Math.sin(t) * Math.cos(t) / (1 + Math.pow(Math.sin(t), 2));
+                points.push({ x, y });
+            }
+            return points;
+        }
+
+        function getTextPoints(text, fontSize) {
+            const points = [];
+            const tempCanvas = document.createElement('canvas');
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCanvas.width = canvas.width;
+            tempCanvas.height = canvas.height;
+
+            tempCtx.font = `bold ${fontSize}px Inter, sans-serif`; 
+            tempCtx.textAlign = 'center';
+            tempCtx.textBaseline = 'middle';
+            tempCtx.fillStyle = '#fff';
+            tempCtx.fillText(text, canvas.width / 2, canvas.height / 2);
+
+            const imageData = tempCtx.getImageData(0, 0, tempCanvas.width, tempCanvas.height);
+            const data = imageData.data;
+            const step = 4; 
+
+            for (let y = 0; y < tempCanvas.height; y += step) {
+                for (let x = 0; x < tempCanvas.width; x += step) {
+                    const alpha = data[(y * tempCanvas.width + x) * 4 + 3];
+                    if (alpha > 128) {
+                        points.push({ x, y });
+                    }
+                }
+            }
+            return points;
+        }
+
+        // --- Animation & Control ---
+        function switchShape() {
+            let targetPoints;
+            currentShape = (currentShape === 'infinity') ? 'ty' : 'infinity';
+
+            if (currentShape === 'infinity') {
+                targetPoints = getInfinityPoints(particles.length); // Recalculate for rotation
+            } else {
+                targetPoints = tyPoints;
+            }
+
+            particles.forEach(p => {
+                const randomPoint = targetPoints[Math.floor(Math.random() * targetPoints.length)];
+                p.targetX = randomPoint.x;
+                p.targetY = randomPoint.y;
+            });
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(3, 4, 25, 0.15)'; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            if (currentShape === 'infinity') {
+                rotationAngle += 0.005; 
+                const scale = Math.min(canvas.width, canvas.height) * 0.35;
+                const centerX = canvas.width / 2;
+                const centerY = canvas.height / 2;
+                
+                particles.forEach((p, i) => {
+                    const t = (i / particles.length) * (Math.PI * 2) + rotationAngle;
+                    p.targetX = centerX + scale * Math.cos(t) / (1 + Math.pow(Math.sin(t), 2));
+                    p.targetY = centerY + scale * Math.sin(t) * Math.cos(t) / (1 + Math.pow(Math.sin(t), 2));
+                });
+            }
+
+            particles.forEach(particle => particle.update());
+            requestAnimationFrame(animate);
+        }
+
+        // --- Firebase Initialization and Auth ---
+        async function initializeFirebase() {
+            const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : '';
+            if (Object.keys(firebaseConfig).length > 0) {
+                setLogLevel('debug');
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                try {
+                    if (initialAuthToken.length > 0) {
+                        await signInWithCustomToken(auth, initialAuthToken);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (e) {
+                    console.error("Firebase Auth Error:", e);
+                }
+                
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        userId = user.uid;
+                        console.log('Firebase user logged in. User ID:', userId);
+                    } else {
+                        userId = crypto.randomUUID();
+                        console.log('Firebase signed out, using anonymous ID:', userId);
+                    }
+                });
+            } else {
+                console.warn("Firebase configuration not found. Firestore will be disabled.");
+            }
+        }
+
+        // --- View Switching Functions ---
+        window.showForm = function() {
+            document.getElementById('hero-section').classList.add('hidden');
+            document.getElementById('form-section').classList.remove('hidden');
+        }
+
+        window.hideForm = function() {
+            document.getElementById('form-section').classList.add('hidden');
+            document.getElementById('hero-section').classList.remove('hidden');
+        }
+
+        // --- Firestore Send Logic ---
+        window.sendMessage = async function() {
+            const name = document.getElementById('nameInput').value.trim();
+            const email = document.getElementById('emailInput').value.trim();
+            const message = document.getElementById('messageTextarea').value.trim();
+
+            if (!name || !email || !message) {
+                showMessageBox('Please fill out all fields before sending your cosmic message.');
+                return;
+            }
+            
+            if (!db) {
+                console.error("Firestore not initialized. Message not saved.");
+                showMessageBox("Message sent (simulation). Firestore is not connected.");
+                document.getElementById('nameInput').value = '';
+                document.getElementById('emailInput').value = '';
+                document.getElementById('messageTextarea').value = '';
+                return;
+            }
+
+            const collectionPath = `artifacts/${appId}/public/data/contactMessages`;
+            
+            try {
+                await addDoc(collection(db, collectionPath), {
+                    name: name,
+                    email: email,
+                    message: message,
+                    timestamp: new Date(),
+                    senderId: userId 
+                });
+
+                console.log("Message successfully sent and saved to Firestore!");
+                showMessageBox("Your message has been sent across the stars!");
+                document.getElementById('nameInput').value = '';
+                document.getElementById('emailInput').value = '';
+                document.getElementById('messageTextarea').value = '';
+            } catch (error) {
+                console.error("Error saving message:", error);
+                showMessageBox('Failed to send message. Please check the console for details.');
+            }
+        }
+
+        // --- Event Listeners and Initial Load ---
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            // Re-calculate points for the new size
+            tyPoints = getTextPoints("TY", Math.min(canvas.width, canvas.height) * 0.5);
+
+            // Force a shape switch to apply new coordinates correctly
+            currentShape = (currentShape === 'infinity') ? 'ty' : 'infinity'; // Invert to force a switch back
+            switchShape();
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('mousemove', (event) => {
+            mouse.x = event.clientX;
+            mouse.y = event.clientY;
+        });
+
+        window.addEventListener('touchmove', (event) => {
+            if (event.touches.length > 0) {
+                mouse.x = event.touches[0].clientX;
+                mouse.y = event.touches[0].clientY;
+            }
+        });
+        window.addEventListener('touchend', () => {
+            mouse.x = -9999;
+            mouse.y = -9999;
+        });
+
+        window.onload = function() {
+            initializeFirebase();
+            resizeCanvas();
+
+            if (particles.length === 0) {
+                infinityPoints = getInfinityPoints(1500); // Reduced particle count for performance
+                infinityPoints.forEach(p => {
+                    particles.push(new HeartParticle(p.x, p.y));
+                });
+            }
+
+            animate();
+            setInterval(switchShape, 5000);
+        };
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

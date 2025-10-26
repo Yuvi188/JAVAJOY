@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Database Connectivity - JAVAJOY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="jdbc-page">
+
+    <canvas id="matrix-canvas"></canvas>
+
+    <header>
+        <a href="index.html" class="logo-link"><div class="logo">JAVAJOY</div></a>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="nav-button">Home</a></li>
+                <li><a href="introduction.html" class="nav-button">Introduction</a></li>
+                <li><a href="course.html" class="nav-button active">Course</a></li>
+                <li><a href="#" class="nav-button">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="theme-checkbox">
+                <input type="checkbox" id="theme-checkbox" />
+                <div class="slider round"></div>
+            </label>
+        </div>
+    </header>
+
+    <main class="content">
+        <h1>Java Database Connectivity</h1>
+        <p class="page-intro">This section introduces JDBC (Java Database Connectivity), the API that enables Java programs to execute SQL statements and interact with any SQL-compliant database. Learn to connect, query, and manage data.</p>
+        
+        <div class="split-layout">
+            <div class="left-panel">
+                <h2>Questions</h2>
+                <div id="question-list">
+                    <p class="placeholder-text">Questions will be added here soon.</p>
+                </div>
+            </div>
+            <div class="right-panel">
+                <div class="panel-header">
+                    <button class="toggle-btn active" data-target="code">Code</button>
+                    <button class="toggle-btn" data-target="output">Output</button>
+                </div>
+                <div class="panel-content">
+                    <div id="code-content" class="content-pane active code-display">
+                        <p class="placeholder-text">Select a question from the left to see the code.</p>
+                    </div>
+                    <div id="output-content" class="content-pane output-display">
+                        <p class="placeholder-text">Select a question from the left to see the output.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="back-to-course-container">
+            <p class="back-to-course-text">Done reading? Do you wish to go back?</p>
+            <a href="course.html" class="cta-button">
+                <span class="arrow">&larr;</span> Back to Course
+            </a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
